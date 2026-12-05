@@ -4,6 +4,8 @@ from selenium.webdriver.chrome.options import Options
 
 from config.settings import HEADLESS, PAGE_LOAD_TIMEOUT
 
+pytest_plugins = ("fixtures.test_data",)
+
 
 @pytest.fixture
 def driver():
