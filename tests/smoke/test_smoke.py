@@ -1,9 +1,8 @@
-import os
+from config.settings import BASE_URL
 
 
 def test_application_loads(driver):
-    base_url = os.getenv("BASE_URL", "http://localhost:4200")
-    driver.get(base_url)
+    driver.get(BASE_URL)
 
     assert driver.execute_script("return document.readyState") == "complete"
     assert driver.find_element("tag name", "body")
