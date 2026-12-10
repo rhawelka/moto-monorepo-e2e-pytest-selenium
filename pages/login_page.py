@@ -18,6 +18,19 @@ class LoginPage:
         By.CSS_SELECTOR,
         "button[aria-label='Show password'], button[aria-label='Hide password']",
     )
+    WELCOME_HEADING = (
+        By.XPATH,
+        "//*[contains(normalize-space(), 'Welcome back')]",
+    )
+    ERROR_ALERT = (By.CSS_SELECTOR, "[role='alert']")
+    EMAIL_REQUIRED_ERROR = (
+        By.XPATH,
+        "//*[normalize-space()='Email is required']",
+    )
+    PASSWORD_REQUIRED_ERROR = (
+        By.XPATH,
+        "//*[normalize-space()='Password is required']",
+    )
     GOOGLE_BUTTON = (
         By.XPATH,
         "//button[normalize-space(.)='Continue with Google']",
@@ -44,6 +57,9 @@ class LoginPage:
         password_input.clear()
         password_input.send_keys(password)
 
+        self.submit()
+
+    def submit(self) -> None:
         self.wait.until(
             EC.element_to_be_clickable(self.SUBMIT_BUTTON)
         ).click()
