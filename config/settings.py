@@ -11,3 +11,8 @@ PAGE_LOAD_TIMEOUT = int(os.getenv("PAGE_LOAD_TIMEOUT", "30"))
 
 TEST_USERNAME = os.getenv("TEST_USERNAME", "")
 TEST_PASSWORD = os.getenv("TEST_PASSWORD", "")
+TEST_EMAIL = os.getenv("TEST_EMAIL", "")
+TEST_API_BASE_URL = os.getenv(
+    "TEST_API_BASE_URL",
+    "http://localhost:3000/api/v1",
+).rstrip("/")

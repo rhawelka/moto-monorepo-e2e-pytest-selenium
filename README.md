@@ -27,8 +27,15 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 
 ## Run
 
-Start the application, adjust `BASE_URL` in `.env` if needed, then run the
-smoke test:
+Start the application and its local test API, then set `BASE_URL`,
+`TEST_EMAIL`, `TEST_USERNAME`, and `TEST_PASSWORD` in `.env` for an active
+administrator test account. The inactive-account test uses the same
+administrator credentials to create a uniquely named `SUSPENDED` test user
+through `TEST_API_BASE_URL`; that API URL is restricted to localhost. The
+inactive test user remains in the local test database after the run because
+the provided API contract does not include a delete endpoint.
+
+Run the suite with:
 
 ```powershell
 pytest
